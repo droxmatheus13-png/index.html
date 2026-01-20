@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNaF Fan Game - Menu</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* Imagem de Fundo */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('SUA_IMAGEM_AQUI.jpg') no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+            filter: brightness(0.4);
+        }
+
+        /* Efeito de Estática/Chiado */
+        .static-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://media.giphy.com/media/oEI9uWUicW3BK/giphy.gif');
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Menu Principal */
+        .menu-container {
+            position: relative;
+            padding: 50px;
+            top: 20%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px #ff0000;
+            animation: flicker 3s infinite;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        button {
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            width: fit-content;
+        }
+
+        button:hover {
+            color: white;
+            padding-left: 20px;
+            text-shadow: 0 0 8px #fff;
+        }
+
+        /* Animação de piscar do título */
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.2; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background"></div>
+    <div class="static-effect"></div>
+
+    <div class="menu-container">
+        <h1 id="game-title">Five Nights <br> no GitHub</h1>
+
+        <div class="buttons">
+            <button onclick="startGame()">JOGAR</button>
+            <button onclick="openSettings()">CONFIGURAÇÕES</button>
+            <button onclick="openAchievs()">CONQUISTAS</button>
+        </div>
+    </div>
+
+    <script>
+        function startGame() {
+            alert("Iniciando Noite 1...");
+            // window.location.href = "game.html"; // Redireciona para o jogo
+        }
+
+        function openSettings() {
+            alert("Configurações: Volume [|||||---]");
+        }
+
+        function openAchievs() {
+            alert("Conquistas: Nenhuma desbloqueada ainda.");
+        }
+    </script>
+</body>
+</html>
